@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARMA REFORGER Mortar Calculator | SITT CHANEL</title>
+    <meta name="description" content="Free online ARMA REFORGER Mortar Calculator with ballistic data, ring calculations, and target presets.">
+    <meta name="author" content="SITT CHANEL">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0f3460">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>ARMA REFORGER</h1>
+                <p>Mortar Calculator</p>
+                <div class="header-credits">
+                    <p>Created by: <a href="https://www.youtube.com/@sittchanel" target="_blank">SITT CHANEL</a></p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Mortar Type Selection -->
+            <section class="mortar-type-section">
+                <h2>Mortar Type</h2>
+                <div class="mortar-type-selector">
+                    <label class="type-option">
+                        <input type="radio" name="mortar-type" value="original" checked>
+                        <span class="checkmark"></span>
+                        <span class="label-text">Original Game</span>
+                    </label>
+                    <label class="type-option">
+                        <input type="radio" name="mortar-type" value="mod">
+                        <span class="checkmark"></span>
+                        <span class="label-text">[MOD] Adult Mortars</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Shell Type Selection -->
+            <section class="shell-selection">
+                <h2>Shell Type</h2>
+                <div class="shell-buttons">
+                    <button class="shell-btn active" data-shell="M821">M821</button>
+                    <button class="shell-btn" data-shell="M819">M819</button>
+                    <button class="shell-btn" data-shell="M853A1">M853A1</button>
+                    <button class="shell-btn" data-shell="0-832Ay">0-832Ay</button>
+                    <button class="shell-btn" data-shell="A-832AY">A-832AY</button>
+                    <button class="shell-btn" data-shell="C-832C">C-832C</button>
+                </div>
+                <div class="shell-info">
+                    <span class="shell-type">HE shell</span>
+                </div>
+            </section>
+
+            <div class="input-section">
+                <!-- Weapon Position -->
+                <div class="position-card weapon-position">
+                    <div class="card-header">
+                        <h3>Weapon Position</h3>
+                        <div class="indicator">WEAPON</div>
+                    </div>
+                    <div class="coordinate-group">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="weapon-x">Grid X (0-99999):</label>
+                                <input type="number" id="weapon-x" min="0" max="99999" maxlength="5" step="1" placeholder="50000">
+                            </div>
+                            <div class="form-group">
+                                <label for="weapon-y">Grid Y (0-99999):</label>
+                                <input type="number" id="weapon-y" min="0" max="99999" maxlength="5" step="1" placeholder="50000">
+                            </div>
+                        </div>
+                        <div class="grid-display" id="weapon-grid-display">
+                            <span class="grid-label">Grid Reference:</span>
+                            <span class="grid-value" id="weapon-grid-ref">-</span>
+                        </div>
+                        <div class="grid-warning">
+                            <span class="warning-icon">&#9888;</span>
+                            <span class="warning-text">Grid Reference format matches in-game Map display</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="weapon-alt">Altitude (m):</label>
+                        <input type="number" id="weapon-alt" step="1" placeholder="250">
+                    </div>
+                </div>
+
+                <!-- Target Position -->
+                <div class="position-card target-position">
+                    <div class="card-header">
+                        <h3>Target Position</h3>
+                        <div class="indicator">TARGET</div>
+                    </div>
+                    <div class="coordinate-group">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="target-x">Grid X (0-99999):</label>
+                                <input type="number" id="target-x" min="0" max="99999" maxlength="5" step="1" placeholder="51000">
+                            </div>
+                            <div class="form-group">
+                                <label for="target-y">Grid Y (0-99999):</label>
+                                <input type="number" id="target-y" min="0" max="99999" maxlength="5" step="1" placeholder="51000">
+                            </div>
+                        </div>
+                        <div class="grid-warning">
+                            <span class="warning-icon">&#9888;</span>
+                            <span class="warning-text">Grid Reference format matches in-game Map display</span>
+                        </div>
+                    </div>
+                    <div class="grid-display" id="target-grid-display">
+                        <span class="grid-label">Target Grid Reference:</span>
+                        <span class="grid-value" id="target-grid-ref">-</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="target-alt">Altitude (m):</label>
+                        <input type="number" id="target-alt" step="1" placeholder="250">
+                    </div>
+
+                    <!-- Target Presets -->
+                    <div class="target-presets">
+                        <h4>Target Presets</h4>
+                        <div class="preset-buttons">
+                            <button class="preset-btn" data-preset="1" title="Save/Load Target 1">
+                                <span class="preset-number">1</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="2" title="Save/Load Target 2">
+                                <span class="preset-number">2</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="3" title="Save/Load Target 3">
+                                <span class="preset-number">3</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="4" title="Save/Load Target 4">
+                                <span class="preset-number">4</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="5" title="Save/Load Target 5">
+                                <span class="preset-number">5</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="6" title="Save/Load Target 6">
+                                <span class="preset-number">6</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="7" title="Save/Load Target 7">
+                                <span class="preset-number">7</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="8" title="Save/Load Target 8">
+                                <span class="preset-number">8</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn" data-preset="9" title="Save/Load Target 9">
+                                <span class="preset-number">9</span>
+                                <span class="preset-status">Empty</span>
+                            </button>
+                            <button class="preset-btn clear-btn" data-preset="clear" title="Clear All Target Data &amp; Saved Presets">
+                                <span class="preset-number">&#10006;</span>
+                                <span class="preset-status">Clear</span>
+                            </button>
+                        </div>
+                        <div class="preset-instructions">
+                            <small class="desktop-instructions">PC: Left-click(Load) &bull; Right-click(Save) | Mobile: Tap(Load) &bull; Long-press(Save) | &#10006;: Clear All</small>
+                        </div>
+                    </div>
+
+                    <!-- Elevation Offset (standalone section under target presets) -->
+                    <div class="elevation-offset-section">
+                        <h4>Elevation Offset</h4>
+                        <div class="offset-instructions">
+                            <small>Adjust elevation when shells fall short (-) or overshoot (+) the target</small>
+                        </div>
+                        <div class="offset-buttons">
+                            <button class="offset-btn offset-negative" data-offset="-20">-20</button>
+                            <button class="offset-btn offset-negative" data-offset="-10">-10</button>
+                            <button class="offset-btn offset-negative" data-offset="-5">-5</button>
+                            <button class="offset-btn offset-negative" data-offset="-1">-1</button>
+                            <button class="offset-btn offset-clear" data-offset="clear">Clear</button>
+                            <button class="offset-btn offset-positive" data-offset="+1">+1</button>
+                            <button class="offset-btn offset-positive" data-offset="+5">+5</button>
+                            <button class="offset-btn offset-positive" data-offset="+10">+10</button>
+                            <button class="offset-btn offset-positive" data-offset="+20">+20</button>
+                        </div>
+                        <div class="offset-status">
+                            <small>
+                                <span>Current Offset:</span>
+                                <span id="current-offset-value">0</span> mils
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="calculate-btn" class="calculate-button">CALCULATE</button>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section">
+                <h2 class="result-header">
+                    <span>FIRING SOLUTION</span>
+                </h2>
+                <div class="result-grid">
+                    <div class="result-item distance-result">
+                        <label>Distance:</label>
+                        <span id="distance">-</span>
+                    </div>
+                    <div class="result-item azimuth-result">
+                        <label>Azimuth:</label>
+                        <span id="azimuth">-</span>
+                    </div>
+                    <div class="result-item elevation-result">
+                        <label>Elevation:</label>
+                        <span id="elevation">-</span>
+                    </div>
+                    <div class="result-item charge-result">
+                        <label>Charge:</label>
+                        <span id="charge">-</span>
+                    </div>
+                    <div class="result-item time-result">
+                        <label>Time of Flight:</label>
+                        <span id="time-flight">-</span>
+                    </div>
+                    <div class="result-item height-result">
+                        <label>Height Difference:</label>
+                        <span id="height-diff">-</span>
+                    </div>
+                </div>
+                <div class="additional-info" id="additional-info"></div>
+            </section>
+
+            <!-- RING Calculation Section -->
+            <section class="ring-section" id="ring-section">
+                <div class="ring-header">
+                    <h3>Available Rings</h3>
+                    <button id="calculate-rings-btn" class="ring-calculate-button">Calculate RING</button>
+                </div>
+                <div class="ring-results" id="ring-results"></div>
+            </section>
+
+            <!-- Ballistic Tables -->
+            <section class="ballistic-section">
+                <h2>Ballistic Data</h2>
+                <div class="charge-tabs" id="charge-tabs"></div>
+                <div class="table-container">
+                    <table id="ballistic-table">
+                        <thead>
+                            <tr>
+                                <th>Range (m)</th>
+                                <th>Elevation (mil)</th>
+                                <th>Time (sec)</th>
+                                <th>Elev per 100m drop (mil)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ballistic-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>ARMA REFORGER Mortar Calculator v1.0 | Based on in-game ballistic data | Credit: SITT CHANEL</p>
+        </footer>
+    </div>
+
+    <!-- Fixed Bottom Firing Solution Bar -->
+    <div id="fixed-firing-solution" class="fixed-firing-solution">
+        <div class="firing-solution-container">
+            <div class="firing-solution-title">
+                <span>FIRING SOLUTION</span>
+            </div>
+            <div class="firing-solution-data">
+                <div class="fs-item">
+                    <span class="fs-label">DISTANCE:</span>
+                    <span class="fs-value" id="fs-distance">-</span>
+                </div>
+                <div class="fs-item">
+                    <span class="fs-label">AZIMUTH &#8646; :</span>
+                    <span class="fs-value" id="fs-azimuth">-</span>
+                </div>
+                <div class="fs-item">
+                    <span class="fs-label">ELEVATION &#8645; :</span>
+                    <span class="fs-value" id="fs-elevation">-</span>
+                </div>
+                <div class="fs-item">
+                    <span class="fs-label">CHARGE:</span>
+                    <span class="fs-value" id="fs-charge">-</span>
+                </div>
+                <div class="fs-item">
+                    <span class="fs-label">TIME OF FLIGHT:</span>
+                    <span class="fs-value" id="fs-time">-</span>
+                </div>
+                <div class="fs-item">
+                    <span class="fs-label">HEIGHT DIFFERENCE:</span>
+                    <span class="fs-value" id="fs-height">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

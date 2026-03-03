@@ -1,0 +1,7 @@
+# ARMA REFORGER Mortar Calculator
+# https://skszone01.github.io/mortar/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://skszone01.github.io/mortar/sitemap.xml
